@@ -2,8 +2,8 @@ import { Calendar, MapPin, ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const HeroSection = () => {
-  const scrollToAbout = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -51,6 +51,7 @@ export const HeroSection = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style={{ animationDelay: '0.4s' }}>
           <Button
             size="lg"
+            onClick={() => scrollToSection('why-attend')}
             className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6 font-semibold shadow-primary"
           >
             Register Now
@@ -58,6 +59,7 @@ export const HeroSection = () => {
           <Button
             size="lg"
             variant="outline"
+            onClick={() => scrollToSection('about')}
             className="border-white/40 text-white bg-white/10 hover:bg-white/20 text-lg px-8 py-6"
           >
             Learn More
@@ -66,7 +68,7 @@ export const HeroSection = () => {
 
         {/* Scroll Indicator */}
         <button
-          onClick={scrollToAbout}
+          onClick={() => scrollToSection('about')}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float"
         >
           <ArrowDown className="w-6 h-6 text-primary" />
